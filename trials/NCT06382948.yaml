@@ -1,0 +1,35 @@
+# DEMO ONLY. Draft CTML written from the public ClinicalTrials.gov listing
+# (retrieved 2026-12-01). Not reviewed by a trial curator.
+protocol_no: NCT06382948
+nct_id: NCT06382948
+short_title: Elacestrant + everolimus vs elacestrant in ESR1-mutated ER+/HER2- advanced breast cancer
+long_title: >-
+  A Randomized Phase 3, Double-Blind, Placebo-Controlled Study of Elacestrant
+  Plus Everolimus Versus Elacestrant in Patients With ER+/HER2-, ESR1mut
+  Advanced Breast Cancer Progressing to Endocrine Therapy and CDK4/6 Inhibitors
+phase: III
+status: open to accrual
+sponsor: MedSIR
+treatment_list:
+  step:
+    - step_internal_id: 1
+      step_code: '1'
+      arm:
+        - arm_internal_id: 1
+          arm_code: ALL
+          arm_description: All randomized arms (same eligibility)
+          arm_suspended: N
+          match:
+            - and:
+                - clinical:
+                    oncotree_primary_diagnosis: Breast
+                    age_numerical: '>=18'
+                    er_status: Positive
+                    her2_status: Negative
+                    disease_status: Advanced
+                - genomic:
+                    hugo_symbol: ESR1
+                    variant_category: Mutation
+# Prior treatment (required progression on a CDK4/6 inhibitor plus endocrine
+# therapy) is in annotations/prior_treatment.yaml until the CTIMS syntax for
+# Agent Class / Agent is confirmed.

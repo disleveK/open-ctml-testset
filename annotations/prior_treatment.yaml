@@ -1,0 +1,33 @@
+# Prior-treatment criteria, kept outside the CTML files until the CTIMS /
+# MatchMiner v3 syntax for prior treatment (fields "Agent Class" and "Agent")
+# is confirmed. Field names below are this test set's own convention.
+#
+# requires: the patient must have received at least one listed treatment
+# excludes: the patient must NOT have received any listed treatment
+# setting: "advanced" = treatment given for advanced/metastatic disease
+NCT06790693:
+  excludes:
+    - setting: advanced
+      agent_class: any systemic therapy
+  source_text: Any prior systemic therapy for locally advanced unresectable or metastatic breast cancer (exclusion)
+NCT06380751:
+  excludes:
+    - setting: advanced
+      agent_class: any systemic therapy
+  source_text: >-
+    Prior treatment with systemic anti-cancer therapy for locoregionally
+    recurrent or metastatic disease is not permitted, apart from endocrine
+    therapy for up to 28 days (exclusion; the 28-day allowance is not modelled)
+NCT06382948:
+  requires:
+    - setting: advanced
+      agent_class: CDK4/6 inhibitor
+  source_text: Disease progression on a CDK4/6 inhibitor plus endocrine therapy for advanced disease after at least 6 months (inclusion; the 6-month minimum is not modelled)
+NCT05455619:
+  requires:
+    - agent_class: CDK4/6 inhibitor
+  source_text: Progression after endocrine therapy and a CDK4/6 inhibitor, in the early or metastatic setting (inclusion)
+NCT05919108:
+  excludes:
+    - agent_class: any systemic therapy
+  source_text: No prior treatment for current diagnosis of breast cancer (inclusion)

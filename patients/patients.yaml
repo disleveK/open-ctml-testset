@@ -1,0 +1,234 @@
+# 18 SYNTHETIC patients. None is a real person; every value was made up.
+# Each patient is built to sit on one side of one criterion of one trial
+# ("target" and "tests"). Field names follow the CTML criteria they are
+# matched against; see README for the vocabulary.
+#
+# disease_status: Early (stage I-III, curable intent) or Advanced
+#                 (locally advanced unresectable or metastatic)
+# prior_treatments: setting is "early" or "advanced"
+- patient_id: SYN-01
+  target: NCT06790693
+  tests: positive control (PIK3CA-mutated, HR+/HER2-, advanced, untreated)
+  age: 56
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: PIK3CA, protein_change: p.H1047R}]
+  prior_treatments: []
+
+- patient_id: SYN-02
+  target: NCT06790693
+  tests: genomic - PIK3CA wild type
+  age: 61
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: TP53, protein_change: p.R175H}]
+  prior_treatments: []
+
+- patient_id: SYN-03
+  target: NCT06790693
+  tests: HER2 status - HER2-positive
+  age: 49
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Negative
+  her2_status: Positive
+  disease_status: Advanced
+  mutations: [{hugo_symbol: PIK3CA, protein_change: p.E545K}]
+  prior_treatments: []
+
+- patient_id: SYN-04
+  target: NCT06790693
+  tests: ER status - ER-negative
+  age: 44
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Negative
+  pr_status: Negative
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: PIK3CA, protein_change: p.H1047R}]
+  prior_treatments: []
+
+- patient_id: SYN-05
+  target: NCT05919108
+  tests: positive control (ERBB2-mutated lobular, ER+, early, untreated)
+  age: 48
+  oncotree_primary_diagnosis: Breast Invasive Lobular Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Early
+  mutations: [{hugo_symbol: ERBB2, protein_change: p.L755S}]
+  prior_treatments: []
+
+- patient_id: SYN-06
+  target: NCT05919108
+  tests: diagnosis - ductal, not lobular
+  age: 52
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Early
+  mutations: [{hugo_symbol: ERBB2, protein_change: p.V777L}]
+  prior_treatments: []
+
+- patient_id: SYN-07
+  target: NCT05919108
+  tests: disease status - advanced, not stage I-III
+  age: 58
+  oncotree_primary_diagnosis: Breast Invasive Lobular Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: ERBB2, protein_change: p.L755S}]
+  prior_treatments: []
+
+- patient_id: SYN-08
+  target: NCT06380751
+  tests: positive control (BRCA2)
+  age: 39
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: BRCA2, protein_change: p.K3326*, germline: true}]
+  prior_treatments: []
+
+- patient_id: SYN-09
+  target: NCT06380751
+  tests: positive control (PALB2, third gene in the OR)
+  age: 45
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Negative
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: PALB2, protein_change: p.Q775*, germline: true}]
+  prior_treatments: []
+
+- patient_id: SYN-10
+  target: NCT06380751
+  tests: ER status - BRCA1-mutated but ER-negative
+  age: 37
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Negative
+  pr_status: Negative
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: BRCA1, protein_change: p.E1250*, germline: true}]
+  prior_treatments: []
+
+- patient_id: SYN-11
+  target: NCT06380751
+  tests: genomic - ATM, a DNA repair gene not in the BRCA1/BRCA2/PALB2 list
+  age: 54
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: ATM, protein_change: p.R3008C, germline: true}]
+  prior_treatments: []
+
+- patient_id: SYN-12
+  target: NCT06382948
+  tests: positive control (ESR1-mutated, progressed on CDK4/6 inhibitor)
+  age: 63
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: ESR1, protein_change: p.Y537S}]
+  prior_treatments:
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: palbociclib}
+    - {setting: advanced, agent_class: aromatase inhibitor, agent: letrozole}
+
+- patient_id: SYN-13
+  target: NCT06382948
+  tests: prior treatment - ESR1-mutated but no prior CDK4/6 inhibitor
+  age: 59
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: ESR1, protein_change: p.D538G}]
+  prior_treatments:
+    - {setting: advanced, agent_class: aromatase inhibitor, agent: anastrozole}
+
+- patient_id: SYN-14
+  target: NCT06382948
+  tests: age - under 18
+  age: 17
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: ESR1, protein_change: p.Y537S}]
+  prior_treatments:
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: ribociclib}
+
+- patient_id: SYN-15
+  target: NCT05455619
+  tests: positive control (AKT1, second gene in the OR)
+  age: 66
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: AKT1, protein_change: p.E17K}]
+  prior_treatments:
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: ribociclib}
+
+- patient_id: SYN-16
+  target: NCT05455619
+  tests: positive control (PTEN homozygous deletion)
+  age: 57
+  oncotree_primary_diagnosis: Breast Invasive Lobular Carcinoma
+  er_status: Positive
+  pr_status: Negative
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: []
+  cnvs: [{hugo_symbol: PTEN, cnv_call: Homozygous Deletion}]
+  prior_treatments:
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: abemaciclib}
+
+- patient_id: SYN-17
+  target: NCT05455619
+  tests: genomic - PTEN heterozygous deletion only (not written as PTEN loss)
+  age: 62
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: []
+  cnvs: [{hugo_symbol: PTEN, cnv_call: Heterozygous Deletion}]
+  prior_treatments:
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: palbociclib}
+
+- patient_id: SYN-18
+  target: NCT06790693
+  tests: prior treatment - PIK3CA-mutated but already treated for advanced disease
+  age: 60
+  oncotree_primary_diagnosis: Breast Invasive Ductal Carcinoma
+  er_status: Positive
+  pr_status: Positive
+  her2_status: Negative
+  disease_status: Advanced
+  mutations: [{hugo_symbol: PIK3CA, protein_change: p.H1047R}]
+  prior_treatments:
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: palbociclib}
+    - {setting: advanced, agent_class: aromatase inhibitor, agent: letrozole}

@@ -1,0 +1,45 @@
+{
+  "protocol_no": "NCT05919108",
+  "nct_id": "NCT05919108",
+  "short_title": "Neoadjuvant neratinib in stage I-III HER2-mutated lobular breast cancer",
+  "long_title": "Neoadjuvant Neratinib in Stage I-III HER2-Mutated Lobular Breast Cancers",
+  "phase": "II",
+  "status": "open to accrual",
+  "sponsor": "Vanderbilt-Ingram Cancer Center",
+  "treatment_list": {
+    "step": [
+      {
+        "step_internal_id": 1,
+        "step_code": "1",
+        "arm": [
+          {
+            "arm_internal_id": 1,
+            "arm_code": "ALL",
+            "arm_description": "All arms (same eligibility)",
+            "arm_suspended": "N",
+            "match": [
+              {
+                "and": [
+                  {
+                    "clinical": {
+                      "oncotree_primary_diagnosis": "Breast Invasive Lobular Carcinoma",
+                      "age_numerical": ">=18",
+                      "er_status": "Positive",
+                      "disease_status": "Early"
+                    }
+                  },
+                  {
+                    "genomic": {
+                      "hugo_symbol": "ERBB2",
+                      "variant_category": "Mutation"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

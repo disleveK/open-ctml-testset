@@ -1,0 +1,45 @@
+# DEMO ONLY. Draft CTML written from the public ClinicalTrials.gov listing
+# (retrieved 2026-12-01). Not reviewed by a trial curator.
+protocol_no: NCT05455619
+nct_id: NCT05455619
+short_title: Evexomostat + PI3K or AKT inhibitor + fulvestrant in HR+/HER2- metastatic breast cancer with PI3K pathway alterations
+long_title: >-
+  Study to Assess the Safety and Efficacy of Evexomostat (SDX-7320) in
+  Combination With A PI3K or Akt Inhibitor Plus Fulvestrant in Patients With
+  HR+, HER2-, Metastatic Breast Cancer With PI3K Pathway Alteration(s)
+phase: I/II
+status: open to accrual
+sponsor: SynDevRx, Inc.
+treatment_list:
+  step:
+    - step_internal_id: 1
+      step_code: '1'
+      arm:
+        - arm_internal_id: 1
+          arm_code: ALL
+          arm_description: Evexomostat arm
+          arm_suspended: N
+          match:
+            - and:
+                - clinical:
+                    oncotree_primary_diagnosis: Breast
+                    age_numerical: '>=18'
+                    er_status: Positive
+                    her2_status: Negative
+                    disease_status: Advanced
+                # "PI3K pathway alteration": PIK3CA mutation, AKT1 mutation or
+                # PTEN loss. PTEN loss is written as a homozygous deletion;
+                # loss of protein by IHC cannot be expressed in CTML.
+                - or:
+                    - genomic:
+                        hugo_symbol: PIK3CA
+                        variant_category: Mutation
+                    - genomic:
+                        hugo_symbol: AKT1
+                        variant_category: Mutation
+                    - genomic:
+                        hugo_symbol: PTEN
+                        variant_category: Copy Number Variation
+                        cnv_call: Homozygous Deletion
+# Prior treatment (required progression after endocrine therapy and a CDK4/6
+# inhibitor) is in annotations/prior_treatment.yaml.

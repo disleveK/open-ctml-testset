@@ -1,0 +1,34 @@
+# DEMO ONLY. Draft CTML written from the public ClinicalTrials.gov listing
+# (retrieved 2026-12-01). Not reviewed by a trial curator.
+protocol_no: NCT06790693
+nct_id: NCT06790693
+short_title: Inavolisib + CDK4/6 inhibitor + letrozole in PIK3CA-mutated HR+/HER2- advanced breast cancer
+long_title: >-
+  A Phase III, Multicenter, Randomized, Double-Blind, Placebo-Controlled Study
+  Evaluating the Efficacy and Safety of Inavolisib Plus a CDK4/6 Inhibitor and
+  Letrozole Versus Placebo Plus a CDK4/6 Inhibitor and Letrozole in Patients With
+  Endocrine-Sensitive PIK3CA-Mutated, Hormone Receptor-Positive, HER2-Negative
+  Advanced Breast Cancer
+phase: III
+status: open to accrual
+sponsor: Hoffmann-La Roche
+treatment_list:
+  step:
+    - step_internal_id: 1
+      step_code: '1'
+      arm:
+        - arm_internal_id: 1
+          arm_code: ALL
+          arm_description: All randomized arms (same eligibility)
+          arm_suspended: N
+          match:
+            - and:
+                - clinical:
+                    oncotree_primary_diagnosis: Breast
+                    age_numerical: '>=18'
+                    er_status: Positive
+                    her2_status: Negative
+                    disease_status: Advanced
+                - genomic:
+                    hugo_symbol: PIK3CA
+                    variant_category: Mutation
