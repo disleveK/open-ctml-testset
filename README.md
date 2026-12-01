@@ -44,7 +44,7 @@ The full expected answers include some deliberate cross-trial matches. For examp
 
 - `oncotree_primary_diagnosis`: OncoTree names. `Breast` covers every breast subtype; `Breast Invasive Lobular Carcinoma` is exact.
 - `er_status`, `pr_status`, `her2_status`: `Positive` or `Negative`.
-- `disease_status`: `Early` (stage I-III, curative intent) or `Advanced` (locally advanced unresectable or metastatic). This is this test set's convention; engines may use other values.
+- `disease_status`: a list, as in the matchminer-api schema. `Early Stage` (stage I-III, curative intent) or `Advanced` (locally advanced unresectable or metastatic), both allowed values in that schema. Which stages each value covers is this test set's convention; engines may use other values.
 - Genomic: `hugo_symbol`, `variant_category` (`Mutation` or `Copy Number Variation`), `cnv_call`.
 
 ## What CTML could not express here

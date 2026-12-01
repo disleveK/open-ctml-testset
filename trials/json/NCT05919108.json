@@ -25,7 +25,9 @@
                       "oncotree_primary_diagnosis": "Breast Invasive Lobular Carcinoma",
                       "age_numerical": ">=18",
                       "er_status": "Positive",
-                      "disease_status": "Early"
+                      "disease_status": [
+                        "Early Stage"
+                      ]
                     }
                   },
                   {

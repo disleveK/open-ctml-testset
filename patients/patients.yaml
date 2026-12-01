@@ -3,7 +3,7 @@
 # ("target" and "tests"). Field names follow the CTML criteria they are
 # matched against; see README for the vocabulary.
 #
-# disease_status: Early (stage I-III, curable intent) or Advanced
+# disease_status: Early Stage (stage I-III, curable intent) or Advanced
 #                 (locally advanced unresectable or metastatic)
 # prior_treatments: setting is "early" or "advanced"
 - patient_id: SYN-01
@@ -62,7 +62,7 @@
   er_status: Positive
   pr_status: Positive
   her2_status: Negative
-  disease_status: Early
+  disease_status: Early Stage
   mutations: [{hugo_symbol: ERBB2, protein_change: p.L755S}]
   prior_treatments: []
 
@@ -74,7 +74,7 @@
   er_status: Positive
   pr_status: Positive
   her2_status: Negative
-  disease_status: Early
+  disease_status: Early Stage
   mutations: [{hugo_symbol: ERBB2, protein_change: p.V777L}]
   prior_treatments: []
 

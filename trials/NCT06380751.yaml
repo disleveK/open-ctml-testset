@@ -29,7 +29,7 @@ treatment_list:
                     age_numerical: '>=18'
                     er_status: Positive
                     her2_status: Negative
-                    disease_status: Advanced
+                    disease_status: [Advanced]
                 # The listing requires a documented *germline* loss-of-function
                 # mutation. CTML here does not distinguish germline from somatic.
                 - or:

@@ -22,7 +22,7 @@ treatment_list:
                     oncotree_primary_diagnosis: Breast Invasive Lobular Carcinoma
                     age_numerical: '>=18'
                     er_status: Positive
-                    disease_status: Early
+                    disease_status: [Early Stage]
                 # The listing requires an *activating* HER2 mutation (protocol
                 # Appendix A). CTML cannot express "activating", so any ERBB2
                 # mutation matches here.

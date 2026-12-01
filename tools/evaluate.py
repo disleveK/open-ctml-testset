@@ -53,7 +53,9 @@ def clinical_matches(node: dict, p: dict) -> bool:
         elif key == "age_numerical":
             ok = age_matches(value, p["age"])
         elif key in CLINICAL_FIELDS:
-            ok = p.get(key) == value
+            # disease_status is a list in the matchminer-api schema; any listed value matches
+            allowed = value if isinstance(value, list) else [value]
+            ok = p.get(key) in allowed
         else:
             raise ValueError(f"unsupported clinical field: {key}")
         if not ok:

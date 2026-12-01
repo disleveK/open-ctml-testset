@@ -26,7 +26,7 @@ treatment_list:
                     age_numerical: '>=18'
                     er_status: Positive
                     her2_status: Negative
-                    disease_status: Advanced
+                    disease_status: [Advanced]
                 - genomic:
                     hugo_symbol: ESR1
                     variant_category: Mutation

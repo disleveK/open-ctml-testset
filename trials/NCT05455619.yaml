@@ -26,7 +26,7 @@ treatment_list:
                     age_numerical: '>=18'
                     er_status: Positive
                     her2_status: Negative
-                    disease_status: Advanced
+                    disease_status: [Advanced]
                 # "PI3K pathway alteration": PIK3CA mutation, AKT1 mutation or
                 # PTEN loss. PTEN loss is written as a homozygous deletion;
                 # loss of protein by IHC cannot be expressed in CTML.
