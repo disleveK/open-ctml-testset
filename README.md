@@ -28,7 +28,7 @@ All five were recruiting on ClinicalTrials.gov on 2026-12-01.
 | `expected/full_expected.csv` | The same, also applying the prior-treatment criteria |
 | `tools/evaluate.py` | Reference evaluator that derives both expected files from the trial and patient files |
 | `tests/` | Checks that every patient lands where it was designed to and the generated files are current |
-| `results/` | Results from real matching engines (empty until a run is added) |
+| `results/` | Results from real matching engines (matchengine_v1 so far) |
 
 ## Patient design
 
@@ -65,7 +65,7 @@ Each trial file notes in comments what was left out. Across the five trials:
 
 ## Background
 
-An earlier draft of this set was run through the open-source matchengine_v1. Genomic, diagnosis and age logic selected the right patients every time. Every error was a patient included who should not have been, and all came from ER, HER2 and disease status, which matchengine_v1 accepts in a trial file but does not use when matching. This version was rebuilt from the public listings; it has not yet been run through matchengine_v1 or MatchMiner engine version 3.
+An earlier draft of this set was run through the open-source matchengine_v1. Genomic, diagnosis and age logic selected the right patients every time. Every error was a patient included who should not have been, and all came from ER, HER2 and disease status, which matchengine_v1 accepts in a trial file but does not use when matching. This version was rebuilt from the public listings and run through matchengine_v1 again: 84 of 90 decisions agree, with the same pattern (see `results/README.md`). It has not yet been run through MatchMiner engine version 3.
 
 ## Running the checks
 
@@ -74,6 +74,12 @@ pip install pyyaml pytest
 python tools/evaluate.py      # regenerate expected answers
 python tools/export_json.py   # regenerate JSON copies
 python -m pytest -q tests
+```
+
+To rerun matchengine_v1 (needs matchminer-api and its dependencies; see the top of the script):
+
+```bash
+python tools/run_matchengine_v1.py path/to/matchminer-api
 ```
 
 To report a result, load `trials/` into a CTML matching engine, load the synthetic patients, and compare its matches with `expected/`. Please open an issue or pull request with the engine name, version and output, and it will be added to `results/`.
