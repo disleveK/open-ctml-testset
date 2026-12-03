@@ -5,7 +5,8 @@
 #
 # disease_status: Early Stage (stage I-III, curable intent) or Advanced
 #                 (locally advanced unresectable or metastatic)
-# prior_treatments: setting is "early" or "advanced"
+# prior_treatments: setting is "early" or "advanced"; agent is the drug name
+#                   in upper case, as MSK-CHORD 2024 records it
 - patient_id: SYN-01
   target: NCT06790693
   tests: positive control (PIK3CA-mutated, HR+/HER2-, advanced, untreated)
@@ -149,8 +150,8 @@
   disease_status: Advanced
   mutations: [{hugo_symbol: ESR1, protein_change: p.Y537S}]
   prior_treatments:
-    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: palbociclib}
-    - {setting: advanced, agent_class: aromatase inhibitor, agent: letrozole}
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: PALBOCICLIB}
+    - {setting: advanced, agent_class: aromatase inhibitor, agent: LETROZOLE}
 
 - patient_id: SYN-13
   target: NCT06382948
@@ -163,7 +164,7 @@
   disease_status: Advanced
   mutations: [{hugo_symbol: ESR1, protein_change: p.D538G}]
   prior_treatments:
-    - {setting: advanced, agent_class: aromatase inhibitor, agent: anastrozole}
+    - {setting: advanced, agent_class: aromatase inhibitor, agent: ANASTROZOLE}
 
 - patient_id: SYN-14
   target: NCT06382948
@@ -176,7 +177,7 @@
   disease_status: Advanced
   mutations: [{hugo_symbol: ESR1, protein_change: p.Y537S}]
   prior_treatments:
-    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: ribociclib}
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: RIBOCICLIB}
 
 - patient_id: SYN-15
   target: NCT05455619
@@ -189,7 +190,7 @@
   disease_status: Advanced
   mutations: [{hugo_symbol: AKT1, protein_change: p.E17K}]
   prior_treatments:
-    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: ribociclib}
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: RIBOCICLIB}
 
 - patient_id: SYN-16
   target: NCT05455619
@@ -203,7 +204,7 @@
   mutations: []
   cnvs: [{hugo_symbol: PTEN, cnv_call: Homozygous Deletion}]
   prior_treatments:
-    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: abemaciclib}
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: ABEMACICLIB}
 
 - patient_id: SYN-17
   target: NCT05455619
@@ -217,7 +218,7 @@
   mutations: []
   cnvs: [{hugo_symbol: PTEN, cnv_call: Heterozygous Deletion}]
   prior_treatments:
-    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: palbociclib}
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: PALBOCICLIB}
 
 - patient_id: SYN-18
   target: NCT06790693
@@ -230,5 +231,5 @@
   disease_status: Advanced
   mutations: [{hugo_symbol: PIK3CA, protein_change: p.H1047R}]
   prior_treatments:
-    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: palbociclib}
-    - {setting: advanced, agent_class: aromatase inhibitor, agent: letrozole}
+    - {setting: advanced, agent_class: CDK4/6 inhibitor, agent: PALBOCICLIB}
+    - {setting: advanced, agent_class: aromatase inhibitor, agent: LETROZOLE}

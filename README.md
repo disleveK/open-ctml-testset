@@ -47,6 +47,12 @@ The full expected answers include some deliberate cross-trial matches. For examp
 - `disease_status`: a list, as in the matchminer-api schema. `Early Stage` (stage I-III, curative intent) or `Advanced` (locally advanced unresectable or metastatic), both allowed values in that schema. Which stages each value covers is this test set's convention; engines may use other values.
 - Genomic: `hugo_symbol`, `variant_category` (`Mutation` or `Copy Number Variation`), `cnv_call`.
 
+## Loading into CTIMS with MSK-CHORD 2024
+
+- Each trial has `trial_id` set to its NCT ID. CTIMS requires `trial_id` and drops `nct_id` when it imports a file.
+- MSK-CHORD 2024 records each treatment as an upper-case drug name (for example `PALBOCICLIB`) and a broad subtype (Chemo, Hormone, Targeted, Immuno), with no agent-class field. So each rule in `annotations/prior_treatment.yaml` that names a drug class also lists its drugs (`agents`), and "any systemic therapy" lists the MSK-CHORD subtypes it covers (`msk_chord_subtypes`). Patient drug names are upper case to match.
+- MSK-CHORD has no treatment-setting field, so "advanced setting" would have to be worked out from treatment and diagnosis dates.
+
 ## What CTML could not express here
 
 Each trial file notes in comments what was left out. Across the five trials:
