@@ -73,3 +73,24 @@ def test_generated_files_are_current():
     for script in ("evaluate.py", "export_json.py"):
         result = subprocess.run([sys.executable, str(ROOT / "tools" / script), "--check"], capture_output=True, text=True)
         assert result.returncode == 0, result.stdout
+
+
+def test_trial_id_matches_nct_id(data):
+    # CTIMS requires trial_id and drops nct_id when it imports a CTML file.
+    trials, _, _ = data
+    for nct, trial in trials.items():
+        assert trial.get("trial_id") == trial["nct_id"] == nct
+
+
+def test_drug_lists_cover_the_patients(data):
+    # Every patient drug in a class used by a rule must be in that rule's MSK-CHORD agent list.
+    _, patients, annotations = data
+    for nct, rules in annotations.items():
+        for rule in rules.get("requires", []) + rules.get("excludes", []):
+            if "agents" not in rule:
+                continue
+            for p in patients:
+                for t in p.get("prior_treatments", []):
+                    if t["agent_class"] == rule["agent_class"]:
+                        assert t["agent"] in rule["agents"], (nct, p["patient_id"], t["agent"])
+                        assert t["agent"] == t["agent"].upper()

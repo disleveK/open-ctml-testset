@@ -5,15 +5,25 @@
 # requires: the patient must have received at least one listed treatment
 # excludes: the patient must NOT have received any listed treatment
 # setting: "advanced" = treatment given for advanced/metastatic disease
+#
+# For loading into CTIMS with MSK-CHORD 2024 (cBioPortal), which records each
+# treatment as an AGENT (upper-case drug name) and a SUBTYPE (Chemo, Hormone,
+# Targeted, Immuno) but has no agent-class field:
+# agents: the drugs in that class, spelled as MSK-CHORD records them
+# msk_chord_subtypes: the MSK-CHORD subtypes that cover "any systemic therapy"
+# MSK-CHORD also has no treatment-setting field; "advanced" would have to be
+# worked out from treatment and diagnosis dates.
 NCT06790693:
   excludes:
     - setting: advanced
       agent_class: any systemic therapy
+      msk_chord_subtypes: [Chemo, Hormone, Targeted, Immuno]
   source_text: Any prior systemic therapy for locally advanced unresectable or metastatic breast cancer (exclusion)
 NCT06380751:
   excludes:
     - setting: advanced
       agent_class: any systemic therapy
+      msk_chord_subtypes: [Chemo, Hormone, Targeted, Immuno]
   source_text: >-
     Prior treatment with systemic anti-cancer therapy for locoregionally
     recurrent or metastatic disease is not permitted, apart from endocrine
@@ -22,12 +32,15 @@ NCT06382948:
   requires:
     - setting: advanced
       agent_class: CDK4/6 inhibitor
+      agents: [PALBOCICLIB, RIBOCICLIB, ABEMACICLIB, LETROZOLE-RIBOCICLIB]
   source_text: Disease progression on a CDK4/6 inhibitor plus endocrine therapy for advanced disease after at least 6 months (inclusion; the 6-month minimum is not modelled)
 NCT05455619:
   requires:
     - agent_class: CDK4/6 inhibitor
+      agents: [PALBOCICLIB, RIBOCICLIB, ABEMACICLIB, LETROZOLE-RIBOCICLIB]
   source_text: Progression after endocrine therapy and a CDK4/6 inhibitor, in the early or metastatic setting (inclusion)
 NCT05919108:
   excludes:
     - agent_class: any systemic therapy
+      msk_chord_subtypes: [Chemo, Hormone, Targeted, Immuno]
   source_text: No prior treatment for current diagnosis of breast cancer (inclusion)
