@@ -43,3 +43,10 @@ treatment_list:
                     - genomic:
                         hugo_symbol: PALB2
                         variant_category: Mutation
+                # No prior systemic therapy for recurrent or metastatic disease
+                # (the 28-day endocrine allowance and the setting are not
+                # expressed; see annotations/prior_treatment.yaml). "!Medical Therapy" (no prior medical
+                # therapy of any kind) is this test set's convention; CTIMS
+                # examples put "!" on agent_class or agent.
+                - prior_treatment:
+                    treatment_category: "!Medical Therapy"

@@ -1,6 +1,9 @@
-# Prior-treatment criteria, kept outside the CTML files until the CTIMS /
-# MatchMiner v3 syntax for prior treatment (fields "Agent Class" and "Agent")
-# is confirmed. Field names below are this test set's own convention.
+# Prior-treatment rules in full. The trial files now carry these criteria as
+# prior_treatment nodes (treatment_category, agent_class, agent, as in CTIMS),
+# but CTML has no field for the treatment setting or for durations, so the
+# fuller rules are kept here. tests/test_testset.py checks that both give the
+# same answers for every patient. Field names below are this test set's own
+# convention.
 #
 # requires: the patient must have received at least one listed treatment
 # excludes: the patient must NOT have received any listed treatment

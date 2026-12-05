@@ -53,6 +53,11 @@
                         }
                       }
                     ]
+                  },
+                  {
+                    "prior_treatment": {
+                      "treatment_category": "!Medical Therapy"
+                    }
                   }
                 ]
               }

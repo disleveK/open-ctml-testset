@@ -2,7 +2,8 @@
 
 Loads patients/patients.yaml into an in-memory MongoDB (mongomock), runs every arm of every trial
 in trials/, and writes results/matchengine_v1.csv: for each trial and patient, the expected answer
-(CTML criteria only), what the engine returned, and whether they agree.
+(CTML criteria other than prior treatment), what the engine returned, and whether they agree.
+v1 has no prior_treatment node, so those nodes are removed from each match tree before it runs.
 
 The engine is unmodified. Two compatibility shims let it run on current Python and networkx, and
 one workaround reads the match set when v1 raises after computing it (see below).
@@ -72,6 +73,17 @@ def load_patients(db) -> list[str]:
     return [p["patient_id"] for p in patients]
 
 
+def without_prior_treatment(node: dict) -> dict | None:
+    """Return the match tree without prior_treatment nodes, which v1 cannot read."""
+    (kind, body), = node.items()
+    if kind == "prior_treatment":
+        return None
+    if kind in ("and", "or"):
+        kept = [n for n in (without_prior_treatment(c) for c in body) if n is not None]
+        return {kind: kept} if kept else None
+    return node
+
+
 def main() -> int:
     db = mongomock.MongoClient().db
     patient_ids = load_patients(db)
@@ -87,7 +99,7 @@ def main() -> int:
             for arm in step["arm"]:
                 if arm.get("arm_suspended") == "Y":
                     continue
-                g = MatchEngine.create_match_tree(arm["match"][0])
+                g = MatchEngine.create_match_tree(without_prior_treatment(arm["match"][0]))
                 try:
                     found, _ = engine.traverse_match_tree(g)
                 except KeyError:

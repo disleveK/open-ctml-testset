@@ -37,6 +37,11 @@
                       "hugo_symbol": "PIK3CA",
                       "variant_category": "Mutation"
                     }
+                  },
+                  {
+                    "prior_treatment": {
+                      "treatment_category": "!Medical Therapy"
+                    }
                   }
                 ]
               }

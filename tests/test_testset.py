@@ -56,9 +56,36 @@ def test_patient_lands_where_designed(data, patient_id):
     trials, patients, annotations = data
     p = next(x for x in patients if x["patient_id"] == patient_id)
     trial = trials[p["target"]]
-    ctml_only = evaluate.trial_matches(trial, p)
-    full = ctml_only and evaluate.prior_treatment_ok(annotations.get(p["target"]), p)
+    ctml_only = evaluate.trial_matches(trial, p, prior_treatment=False)
+    full = evaluate.trial_matches(trial, p, prior_treatment=True)
     assert (ctml_only, full) == INTENDED[patient_id], p["tests"]
+
+
+def test_prior_treatment_nodes_agree_with_annotations(data):
+    # The prior_treatment nodes in the trial files give the same answers as the fuller rules
+    # in annotations/prior_treatment.yaml, which also carry the treatment setting.
+    trials, patients, annotations = data
+    for nct, trial in trials.items():
+        for p in patients:
+            from_ctml = evaluate.trial_matches(trial, p, prior_treatment=True)
+            from_rules = (evaluate.trial_matches(trial, p, prior_treatment=False)
+                          and evaluate.prior_treatment_ok(annotations.get(nct), p))
+            assert from_ctml == from_rules, (nct, p["patient_id"])
+
+
+def test_every_annotated_trial_has_prior_treatment_in_ctml(data):
+    trials, _, annotations = data
+
+    def kinds(node):
+        (kind, body), = node.items()
+        yield kind
+        if kind in ("and", "or"):
+            for child in body:
+                yield from kinds(child)
+
+    for nct in annotations:
+        arms = [a for s in trials[nct]["treatment_list"]["step"] for a in s["arm"]]
+        assert all("prior_treatment" in set(kinds(a["match"][0])) for a in arms), nct
 
 
 def test_every_trial_has_a_positive_and_a_negative(data):

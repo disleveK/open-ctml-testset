@@ -37,6 +37,34 @@
                       "hugo_symbol": "ESR1",
                       "variant_category": "Mutation"
                     }
+                  },
+                  {
+                    "or": [
+                      {
+                        "prior_treatment": {
+                          "treatment_category": "Medical Therapy",
+                          "agent_class": "CDK4/6 Inhibitor"
+                        }
+                      },
+                      {
+                        "prior_treatment": {
+                          "treatment_category": "Medical Therapy",
+                          "agent": "Palbociclib"
+                        }
+                      },
+                      {
+                        "prior_treatment": {
+                          "treatment_category": "Medical Therapy",
+                          "agent": "Ribociclib"
+                        }
+                      },
+                      {
+                        "prior_treatment": {
+                          "treatment_category": "Medical Therapy",
+                          "agent": "Abemaciclib"
+                        }
+                      }
+                    ]
                   }
                 ]
               }

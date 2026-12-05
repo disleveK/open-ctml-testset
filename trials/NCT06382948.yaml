@@ -31,6 +31,21 @@ treatment_list:
                 - genomic:
                     hugo_symbol: ESR1
                     variant_category: Mutation
-# Prior treatment (required progression on a CDK4/6 inhibitor plus endocrine
-# therapy) is in annotations/prior_treatment.yaml until the CTIMS syntax for
-# Agent Class / Agent is confirmed.
+                # Progression on a CDK4/6 inhibitor plus endocrine therapy for
+                # advanced disease. The class and its drugs are both listed, since
+                # MSK-CHORD records drugs but no agent class. The setting and the
+                # 6-month minimum are not expressed; see
+                # annotations/prior_treatment.yaml.
+                - or:
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent_class: CDK4/6 Inhibitor
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent: Palbociclib
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent: Ribociclib
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent: Abemaciclib

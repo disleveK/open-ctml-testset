@@ -42,5 +42,19 @@ treatment_list:
                         hugo_symbol: PTEN
                         variant_category: Copy Number Variation
                         cnv_call: Homozygous Deletion
-# Prior treatment (required progression after endocrine therapy and a CDK4/6
-# inhibitor) is in annotations/prior_treatment.yaml.
+                # Progression after endocrine therapy and a CDK4/6 inhibitor, in
+                # the early or metastatic setting. The class and its drugs are
+                # both listed, since MSK-CHORD records drugs but no agent class.
+                - or:
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent_class: CDK4/6 Inhibitor
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent: Palbociclib
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent: Ribociclib
+                    - prior_treatment:
+                        treatment_category: Medical Therapy
+                        agent: Abemaciclib

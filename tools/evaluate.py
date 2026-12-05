@@ -4,11 +4,11 @@ This is NOT a matching engine. It implements only the small CTML subset used
 in trials/*.yaml, so that the expected answers are derived from the trial
 files instead of being typed by hand. Two answer sets are written:
 
-- expected/ctml_expected.csv: what a correct engine should return using only
-  the criteria written in CTML (diagnosis, age, ER, HER2, disease status,
-  genomics).
-- expected/full_expected.csv: the same, plus the prior-treatment criteria in
-  annotations/prior_treatment.yaml.
+- expected/ctml_expected.csv: what a correct engine should return from the
+  CTML criteria other than prior treatment (diagnosis, age, ER, HER2, disease
+  status, genomics), as for an engine that does not read prior_treatment.
+- expected/full_expected.csv: the same, also applying the prior_treatment
+  nodes in the trial files.
 
     python tools/evaluate.py          # rewrite both files
     python tools/evaluate.py --check  # exit 1 if they are out of date
@@ -75,26 +75,56 @@ def genomic_matches(node: dict, p: dict) -> bool:
     raise ValueError(f"unsupported variant_category: {category}")
 
 
-def node_matches(node: dict, p: dict) -> bool:
+PRIOR_TREATMENT_FIELDS = {"treatment_category", "agent_class", "agent", "subtype"}
+
+
+def prior_treatment_matches(node: dict, p: dict) -> bool:
+    """A prior_treatment node, as in CTIMS trial files.
+
+    Without "!", the patient must have received a treatment matching every
+    field. With "!" on a value, the patient must not have received one. Values
+    are compared without regard to case. Every treatment in this test set is a
+    drug, so each patient treatment counts as "Medical Therapy".
+    """
+    unknown = set(node) - PRIOR_TREATMENT_FIELDS
+    if unknown:
+        raise ValueError(f"unsupported prior_treatment field: {sorted(unknown)}")
+    negate = any(str(v).startswith("!") for v in node.values())
+    wanted = {k: str(v).lstrip("!").lower() for k, v in node.items()}
+    for t in p.get("prior_treatments", []):
+        record = {"treatment_category": "medical therapy",
+                  "agent_class": t["agent_class"].lower(), "agent": t["agent"].lower()}
+        if all(record.get(k) == v for k, v in wanted.items()):
+            return not negate
+    return negate
+
+
+def node_matches(node: dict, p: dict, prior_treatment: bool = True) -> bool:
     (kind, body), = node.items()
     if kind == "and":
-        return all(node_matches(n, p) for n in body)
+        return all(node_matches(n, p, prior_treatment) for n in body)
     if kind == "or":
-        return any(node_matches(n, p) for n in body)
+        return any(node_matches(n, p, prior_treatment) for n in body)
     if kind == "clinical":
         return clinical_matches(body, p)
     if kind == "genomic":
         return genomic_matches(body, p)
+    if kind == "prior_treatment":
+        return prior_treatment_matches(body, p) if prior_treatment else True
     raise ValueError(f"unsupported match node: {kind}")
 
 
-def trial_matches(trial: dict, p: dict) -> bool:
-    """A patient matches a trial if any arm's match tree is satisfied."""
+def trial_matches(trial: dict, p: dict, prior_treatment: bool = True) -> bool:
+    """A patient matches a trial if any arm's match tree is satisfied.
+
+    With prior_treatment=False, prior_treatment nodes are treated as met, as
+    for an engine that does not read them.
+    """
     for step in trial["treatment_list"]["step"]:
         for arm in step["arm"]:
             if arm.get("arm_suspended") == "Y":
                 continue
-            if all(node_matches(n, p) for n in arm["match"]):
+            if all(node_matches(n, p, prior_treatment) for n in arm["match"]):
                 return True
     return False
 
@@ -110,6 +140,9 @@ def _treatment_hits(rule: dict, p: dict) -> bool:
 
 
 def prior_treatment_ok(rules: dict | None, p: dict) -> bool:
+    """The rules in annotations/prior_treatment.yaml, including the treatment
+    setting that CTML cannot express. Used by the tests as a cross-check of the
+    prior_treatment nodes in the trial files."""
     if not rules:
         return True
     if any(_treatment_hits(r, p) for r in rules.get("excludes", [])):
@@ -128,9 +161,7 @@ def expected_rows(trials, patients, annotations, with_prior_treatment: bool):
     rows = []
     for nct, trial in trials.items():
         for p in patients:
-            match = trial_matches(trial, p)
-            if with_prior_treatment:
-                match = match and prior_treatment_ok(annotations.get(nct), p)
+            match = trial_matches(trial, p, with_prior_treatment)
             rows.append({"nct_id": nct, "patient_id": p["patient_id"], "expected_match": "yes" if match else "no"})
     return rows
 

@@ -4,7 +4,7 @@
 
 Run on 2026-12-03 with `tools/run_matchengine_v1.py`, using matchminer-api commit b3f70c7. Output: `matchengine_v1.csv`.
 
-**84 of 90 decisions agree** with `expected/ctml_expected.csv` (CTML criteria only). **81 of 90** agree with `expected/full_expected.csv`, which also applies prior treatment.
+**84 of 90 decisions agree** with `expected/ctml_expected.csv` (every criterion except prior treatment). **81 of 90** agree with `expected/full_expected.csv`, which also applies prior treatment.
 
 Every disagreement is a patient the engine includes but should not. It never missed an eligible patient.
 
@@ -17,7 +17,7 @@ Every disagreement is a patient the engine includes but should not. It never mis
 | NCT06380751 | SYN-10 | ER-negative (BRCA1) | v1 ignores `er_status` |
 | NCT05919108 | SYN-07 | Advanced, not stage I-III | v1 ignores `disease_status` |
 
-With prior treatment applied, three more patients are included who should not be (SYN-13 and SYN-01 lack the required CDK4/6 inhibitor; SYN-18 was already treated for advanced disease). CTML in v1 has no way to express prior treatment.
+With prior treatment applied, three more patients are included who should not be (SYN-13 and SYN-01 lack the required CDK4/6 inhibitor; SYN-18 was already treated for advanced disease). matchengine_v1 has no `prior_treatment` node. The trial files have carried prior treatment as `prior_treatment` nodes since 2026-12-05; `tools/run_matchengine_v1.py` removes those nodes before running, so the match trees v1 sees are the same as in this run.
 
 **What v1 got right every time:** diagnosis (lobular vs ductal), age (the 17-year-old), single genes, every gene of an OR (PALB2, AKT1, PTEN), a nearby gene that should not match (ATM), and copy number (PTEN homozygous vs heterozygous deletion).
 

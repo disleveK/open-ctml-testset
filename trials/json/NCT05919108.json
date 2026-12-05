@@ -36,6 +36,11 @@
                       "hugo_symbol": "ERBB2",
                       "variant_category": "Mutation"
                     }
+                  },
+                  {
+                    "prior_treatment": {
+                      "treatment_category": "!Medical Therapy"
+                    }
                   }
                 ]
               }
