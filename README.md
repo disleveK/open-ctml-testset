@@ -87,6 +87,6 @@ To report a result, load `trials/` into a CTML matching engine, load the synthet
 
 ## License and credit
 
-CC BY 4.0 (see `LICENSE`). Please credit "OncoSys AI, Open CTML test set".
+CC BY 4.0 (see `LICENSE`). Please credit "Disleve Kanku, Open CTML test set".
 
 This is an independent experiment using only public data and open-source code. It is not affiliated with or endorsed by MatchMiner, CTIMS, Dana-Farber Cancer Institute, University Health Network or any trial sponsor.
